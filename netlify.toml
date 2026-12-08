@@ -1,0 +1,13 @@
+[build]
+  command = "if [ ! -d node_modules/.bin ]; then npm install --legacy-peer-deps; fi && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  BUN_VERSION = "1.4.5"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
